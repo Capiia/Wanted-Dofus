@@ -64,7 +64,11 @@ app.on('ready', () => {
     },
   });
 
-  win.setAlwaysOnTop(true, 'screen-saver', 1);
+  // 'floating' is enough to stay above Dofus and other normal windows.
+  // 'screen-saver' (the previous setting) is the highest possible level on Windows —
+  // above modals, popups, notifications — and causes DWM to intercept wheel/input
+  // events system-wide, freezing scrolling and laggy mouse across other apps.
+  win.setAlwaysOnTop(true, 'floating');
   win.setMenu(null);
   win.loadFile('app.html');
 
